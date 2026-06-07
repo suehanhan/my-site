@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圆锥曲线专题学习系统</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);min-height:100vh;color:#e2e8f0;display:flex;flex-direction:column;align-items:center}
+  .container{width:100%;max-width:680px;padding:40px 24px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  .logo{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#38bdf8,#818cf8);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:16px;box-shadow:0 8px 32px rgba(56,189,248,0.3)}
+  h1{font-size:28px;font-weight:700;text-align:center;background:linear-gradient(135deg,#38bdf8,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+  .subtitle{font-size:15px;color:#94a3b8;text-align:center;margin-bottom:40px}
+  .card{background:rgba(30,41,59,0.6);border:1px solid rgba(148,163,184,0.12);border-radius:16px;padding:32px;width:100%;backdrop-filter:blur(12px)}
+  .status-row{display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:12px;margin-bottom:24px}
+  .status-row.offline{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2)}
+  .status-row.online{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2)}
+  .status-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .status-dot.offline{background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,0.5)}
+  .status-dot.online{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,0.5);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+  .status-text{font-size:14px}
+  .status-text strong{display:block;font-size:15px;margin-bottom:2px}
+  .status-text span{color:#94a3b8;font-size:13px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;width:100%}
+  .btn-primary{background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;box-shadow:0 4px 16px rgba(56,189,248,0.3)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(56,189,248,0.4)}
+  .btn-secondary{background:rgba(148,163,184,0.1);color:#e2e8f0;border:1px solid rgba(148,163,184,0.2)}
+  .btn-secondary:hover{background:rgba(148,163,184,0.15)}
+  .btn-success{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;box-shadow:0 4px 16px rgba(34,197,94,0.3)}
+  .btn-success:hover{transform:translateY(-1px)}
+  .steps{margin-top:24px;display:grid;gap:12px}
+  .step{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:10px;background:rgba(148,163,184,0.04)}
+  .step-num{width:26px;height:26px;border-radius:8px;background:rgba(56,189,248,0.15);color:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+  .step-text{font-size:14px;line-height:1.6;color:#cbd5e1}
+  .step-text code{background:rgba(148,163,184,0.1);padding:2px 8px;border-radius:4px;font-size:13px;color:#38bdf8}
+  .footer{margin-top:32px;font-size:12px;color:#64748b;text-align:center}
+  .open-btn{margin-top:16px}
+  .hidden{display:none}
+  iframe{width:100%;height:calc(100vh - 20px);border:none;border-radius:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <div class="logo">⟐</div>
+  <h1>圆锥曲线专题学习系统</h1>
+  <p class="subtitle">高中数学 · AI 智能答疑 · 交互式学习</p>
+
+  <div class="card">
+    <div class="status-row offline" id="statusRow">
+      <div class="status-dot offline" id="statusDot"></div>
+      <div class="status-text">
+        <strong id="statusTitle">检查服务器状态…</strong>
+        <span id="statusDesc">正在尝试连接 localhost:3000</span>
+      </div>
+    </div>
+
+    <div id="actionArea">
+      <a class="btn btn-primary hidden" id="openAppBtn" href="http://localhost:3000" target="_blank">
+        → 进入应用
+      </a>
+      <button class="btn btn-primary hidden" id="retryBtn" onclick="location.reload()">
+        重新检测
+      </button>
+    </div>
+
+    <div class="steps" id="guideSteps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">确保电脑已安装 <strong>Node.js</strong>（<a href="https://nodejs.org" target="_blank" style="color:#38bdf8">nodejs.org</a>）</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">双击运行 <code>启动服务器.bat</code></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">等待命令行窗口显示 <code>Ready in xxx ms</code>，然后刷新本页面</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    本地运行 · 数据仅保存在本机<br>
+    首次启动需联网下载依赖（约 2-5 分钟）
+  </div>
+</div>
+
+<script>
+(async function() {
+  const statusRow = document.getElementById('statusRow');
+  const statusDot = document.getElementById('statusDot');
+  const statusTitle = document.getElementById('statusTitle');
+  const statusDesc = document.getElementById('statusDesc');
+  const openBtn = document.getElementById('openAppBtn');
+  const retryBtn = document.getElementById('retryBtn');
+  const guideSteps = document.getElementById('guideSteps');
+
+  try {
+    const res = await fetch('http://localhost:3000', { mode: 'no-cors', signal: AbortSignal.timeout(3000) });
+    statusRow.className = 'status-row online';
+    statusDot.className = 'status-dot online';
+    statusTitle.textContent = '服务器运行中';
+    statusDesc.textContent = '点击下方按钮进入应用';
+    openBtn.className = 'btn btn-success open-btn';
+    openBtn.classList.remove('hidden');
+    guideSteps.classList.add('hidden');
+    retryBtn.classList.add('hidden');
+  } catch {
+    statusRow.className = 'status-row offline';
+    statusDot.className = 'status-dot offline';
+    statusTitle.textContent = '服务器未运行';
+    statusDesc.textContent = '请按照以下步骤启动系统';
+    openBtn.classList.add('hidden');
+    retryBtn.className = 'btn btn-secondary open-btn';
+    retryBtn.classList.remove('hidden');
+    guideSteps.classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>
